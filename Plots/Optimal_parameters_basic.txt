@@ -1,0 +1,8 @@
+Logistic regression:
+ Learning rate: 0.005179474679231223
+ Regularisation parameter: 1e-10
+ Epoch: 800
+Feed Forward Neural Network:
+ Learning rate: 1.0
+ Regularisation parameter: 1e-10
+ Epoch: 300
