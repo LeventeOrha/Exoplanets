@@ -8,11 +8,11 @@ The source datafile contains some basic information about the planets, about the
 ## Codes
 Contains a few *Python* codes. The two files `LogisticRegression.py` and `FFNN.py` are just header files, contain the important functions for Logistic Regression and a Feed Forward Neural Network, respectively. These are hard-coded methods.
 
-The code `Classification.py` is the main code, runs both Logistic Regression and the Neural Network after each other, creating plots: 
-- Accuracy of the models against the values of three different parameters ($\lambda$, $\eta$, epoch),
-- Confusion matrix for both model,
-- Importance of the different features based on the Logistic Regression,
-- A simple table, containing the best-fitting hyperparameters for both models.
+The code `Classification.py` is the main code, runs both Logistic Regression and the Neural Network after each other, creating files: 
+- Accuracy of the models against the values of three different parameters ($\lambda$, $\eta$, epoch) (plot),
+- Confusion matrix for both model (plot),
+- Importance of the different features based on the Logistic Regression (plot),
+- A simple table, containing the best-fitting hyperparameters for both models (text).
 
 Other code `Decision_Tree.py` is a simple Decision tree with the help of scikit-learn. At the end, it plots the tree itself. Note, when using `StandardScaler()`, the threshold values on the tree are not actual values in the database.
 
