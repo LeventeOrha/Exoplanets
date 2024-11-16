@@ -8,8 +8,8 @@ warnings.filterwarnings("ignore", category=DeprecationWarning) # Hide warning ab
 
 '''Some pre-setting'''
 np.random.seed(19937)   # To always have the same result
-plt.rcParams.update({'font.size': 18})   # Having bigger font
-out = open("Optimal_parameters_all.txt", 'w')
+plt.rcParams.update({'font.size': 22})   # Having bigger font
+out = open("Optimal_parameters_basic.txt", 'w')
 
 '''Read in and preprocess data'''
 data = np.genfromtxt("Selected_data.csv", delimiter=";", skip_header=1)
@@ -31,7 +31,7 @@ np.random.shuffle(filtered_data)
 # -1 - target values
 # -2 - flux, hard to find data with it (but gives better result with it)
 # 15 - from here, the data is calculated and have assumptions
-inputs = filtered_data[:,1:-1]
+inputs = filtered_data[:,1:15]
 targets = filtered_data[:,-1]
 targets = targets[:,np.newaxis]
 
@@ -120,7 +120,7 @@ for i in range(0,3):
     ax[i].set_xlabel(names[i])
     ax[i].yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
 plt.tight_layout()
-fig.savefig("Logistic_parameters_all.pdf")
+fig.savefig("Logistic_parameters_basic.pdf")
 
 print(f" Parameters plotted!")
 
@@ -145,14 +145,14 @@ ax.barh(sorted_features, sorted_importance, color=colors)
 ax.set_xlabel("Feature Importance (|x|)")
 ax.invert_yaxis()
 plt.tight_layout()
-fig.savefig("Importance_all.pdf")
+fig.savefig("Importance_basic.pdf")
 print(" Importance of features plotted!")
 
 # Plotting confusion matrix
 skplt.metrics.plot_confusion_matrix(test_targets, prediction, normalize=True)
 plt.title(f"Accuracy: {accurac*100:.2f} %")
 plt.tight_layout()
-plt.savefig("Logistic_confusion_all.pdf")
+plt.savefig("Logistic_confusion_basic.pdf")
 print(" Confusion matrix done!")
 
 # Save results to file (easier later)
@@ -232,7 +232,7 @@ for i in range(0,3):
     ax[i].set_xlabel(names[i])
     ax[i].yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
 plt.tight_layout()
-fig.savefig("FFNN_parameters_all.pdf")
+fig.savefig("FFNN_parameters_basic.pdf")
 print(f" Parameters plotted!")
 
 # Making best prediction
@@ -246,7 +246,7 @@ print(f" Best accuracy is {accurac*100:.2f} %")
 skplt.metrics.plot_confusion_matrix(test_targets, predictions, normalize=True)
 plt.title(f"Accuracy: {accurac*100:.2f} %")
 plt.tight_layout()
-plt.savefig("FFNN_confusion_all.pdf")
+plt.savefig("FFNN_confusion_basic.pdf")
 print(" Confusion matrix done!")
 
 # Save results to file (easier later)
