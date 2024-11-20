@@ -15,8 +15,8 @@ Age_S;Gyr
 Esc_P;km/s
 Pot_P;J
 G_P;kg/s^2
-\rho_P;\varrho_E
-Hill;sphere;
+\rho_P;\rho_E
+Hill-sphere;days
 d_P;AU
 Pa_P;AU
 Aa_P;AU

@@ -29,7 +29,7 @@ np.random.shuffle(filtered_data)
 # -1 - target values
 # -2 - flux, hard to find data with it (but gives better result with it)
 # 15 - from here, the data is calculated and have assumptions
-inputs = filtered_data[:,1:15]
+inputs = filtered_data[:,1:-1]
 targets = filtered_data[:,-1]
 targets = targets[:,np.newaxis]
 

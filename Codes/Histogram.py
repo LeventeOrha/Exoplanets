@@ -5,7 +5,6 @@ First all features in one histogram, and then the most important ones
 
 import numpy as np
 import matplotlib.pyplot as plt
-from sklearn.preprocessing import StandardScaler
 
 '''Some pre-setting'''
 np.random.seed(19937)   # To always have the same result
@@ -34,12 +33,7 @@ inputs = filtered_data[:,1:-1]
 targets = filtered_data[:,-1]
 targets = targets[:,np.newaxis]
 
-# Scaling data
-scaler = StandardScaler()
-inputs = scaler.fit_transform(inputs)
-
 print("Inputs and targets succesfully created!")
-
 '''Create histograms'''
 # Separating the habitable and non-habitable
 inputs_0 = inputs[targets[:,0] == 0]
